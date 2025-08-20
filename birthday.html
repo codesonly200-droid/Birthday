@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎉 Happy Birthday!</title>
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      display:flex; justify-content:center; align-items:center;
+      min-height:100vh; background:linear-gradient(135deg,#f9a8d4,#60a5fa);
+      margin:0; padding:20px; overflow:hidden;
+    }
+    .card{
+      background:white; padding:30px; border-radius:16px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.25);
+      max-width:650px; width:100%; text-align:center;
+      position:relative; z-index:2;
+    }
+    h1{ color:#7c3aed; }
+    input{ padding:10px; font-size:16px; border:1px solid #ddd; border-radius:8px; width:70%; }
+    button{ padding:10px 20px; font-size:16px; margin-top:10px; border:none; border-radius:8px; background:#7c3aed; color:white; cursor:pointer; }
+    button:hover{ background:#5b21b6; }
+    #messageBox{ 
+      white-space:pre-line; text-align:left; margin-top:20px; font-size:16px; line-height:1.5; 
+      opacity:0; transform:translateY(20px); transition:all 1.5s ease; 
+    }
+    #messageBox.show{
+      opacity:1; transform:translateY(0);
+    }
+    .balloon, .emoji{
+      position:absolute; bottom:-100px; font-size:40px; animation: floatUp 8s linear forwards;
+    }
+    @keyframes floatUp{
+      0%{ transform:translateY(0) scale(1); opacity:1; }
+      100%{ transform:translateY(-120vh) scale(1.2); opacity:0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎂 Enter Your Name</h1>
+    <input id="nameInput" type="text" placeholder="Your name..." />
+    <br>
+    <button onclick="showMessage()">Get Birthday Message</button>
+    <div id="messageBox"></div>
+  </div>
+
+  <script>
+    function showMessage(){
+      const name = document.getElementById("nameInput").value.trim() || "Friend";
+      const msg = `Happy Birthday ${name}! 🥳\nUmar badh rahi hai, par dimaag abhi bhi loading mein hi atka hai 💾😜\nTu apne jokes pe khud hi hasta hai aur hum bas sympathy mein haaste hain 🤣\n\nPar end mein itna hi bolunga – teri dosti meri zindagi ka best gift hai. Tera saath hamesha rahe, aur teri life full of happiness ho. ❤️\n\n— ur heartful friend, Ayush 😉`;
+      
+      const messageBox = document.getElementById("messageBox");
+      messageBox.innerText = msg;
+      messageBox.classList.add("show");
+
+      launchBalloons();
+    }
+
+    function launchBalloons(){
+      const symbols = ["🎈","🎉","🎂","🎁","🍰","🥳"];
+      for(let i=0;i<20;i++){
+        const span = document.createElement("span");
+        span.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+        span.className = Math.random() > 0.5 ? "balloon" : "emoji";
+        span.style.left = Math.random()*90 + "vw";
+        span.style.fontSize = (Math.random()*20 + 30) + "px";
+        span.style.animationDuration = (6 + Math.random()*4) + "s";
+        document.body.appendChild(span);
+        setTimeout(()=> span.remove(), 10000);
+      }
+    }
+  </script>
+</body>
+</html>
